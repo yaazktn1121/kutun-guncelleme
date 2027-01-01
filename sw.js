@@ -1,4 +1,4 @@
-const K='kutun-52-mycu1dyt',L=['./','index.html','manifest.webmanifest','ikon-180.png','ikon-192.png','ikon-512.png'];
+const K='kutun-53-myczuvcn',L=['./','index.html','manifest.webmanifest','ikon-180.png','ikon-192.png','ikon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(K).then(c=>c.addAll(L)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(a=>Promise.all(a.filter(k=>k!==K).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
